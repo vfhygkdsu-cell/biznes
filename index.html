@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zarhal Group — Premium qurilish va arxitektura kompaniyasi</title>
+  <meta name="claude:search"
+    content="Zarhal Group is a luxury black, white and gold corporate website in Uzbek for a construction, architecture and interior design company in Tashkent. It has a hero, services, filterable project gallery, animated statistics, testimonial slider and a validated contact form. Similar to a premium agency landing page.">
+  <meta name="description"
+    content="Zarhal Group — Toshkentdagi premium arxitektura, qurilish va interyer dizayn kompaniyasi. 15+ yillik tajriba, 250+ muvaffaqiyatli loyiha.">
+  <meta name="keywords" content="qurilish, arxitektura, interyer dizayn, Toshkent, Oʻzbekiston, premium">
+  <meta property="og:title" content="Zarhal Group — Mukammallik standarti">
+  <meta property="og:description" content="Premium arxitektura, qurilish va interyer yechimlari.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { ink: '#07070a', coal: '#0f0f14', gold: '#d4af37', gold2: '#f3d98b', ivory: '#f7f4ec' }, fontFamily: { serif: ['"Playfair Display"', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] } } } }
+  </script>
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: dark
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+      background: #07070a
+    }
+
+    body {
+      background: #07070a;
+      color: #fff;
+      margin: 0;
+      overflow-x: hidden
+    }
+
+    ::selection {
+      background: #d4af37;
+      color: #000
+    }
+
+    .gt {
+      background: linear-gradient(110deg, #a8841c, #f3d98b 45%, #d4af37 70%, #a8841c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, .05);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, .1)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .95rem 1.7rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: .9rem;
+      letter-spacing: .04em;
+      transition: all .35s;
+      cursor: pointer;
+      border: 1px solid transparent
+    }
+
+    .btn-gold {
+      background: linear-gradient(110deg, #b8932a, #f3d98b, #d4af37);
+      color: #000;
+      background-size: 200%;
+      background-position: 0
+    }
+
+    .btn-gold:hover {
+      background-position: 100%;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px -8px rgba(212, 175, 55, .6)
+    }
+
+    .btn-line {
+      border-color: rgba(212, 175, 55, .6);
+      color: #f3d98b
+    }
+
+    .btn-line:hover {
+      background: rgba(212, 175, 55, .12);
+      transform: translateY(-2px)
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: none
+    }
+
+    @keyframes fl {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-22px)
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes pulse2 {
+      0% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, .6)
+      }
+
+      100% {
+        box-shadow: 0 0 0 26px rgba(212, 175, 55, 0)
+      }
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .grid-bg {
+      background-image: linear-gradient(rgba(212, 175, 55, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 175, 55, .07) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%)
+    }
+
+    .card-s {
+      transition: all .45s
+    }
+
+    .card-s:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .35)
+    }
+
+    .card-s:hover .ico {
+      background: linear-gradient(135deg, #b8932a, #f3d98b);
+      color: #000;
+      transform: rotate(-6deg) scale(1.08)
+    }
+
+    .ico {
+      transition: all .45s
+    }
+
+    .pj {
+      transition: transform .6s
+    }
+
+    .pj-w:hover .pj {
+      transform: scale(1.08)
+    }
+
+    .pj-w:hover .pj-o {
+      opacity: 1;
+      transform: none
+    }
+
+    .pj-o {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all .45s
+    }
+
+    input,
+    textarea {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 14px;
+      padding: .95rem 1.1rem;
+      width: 100%;
+      color: #fff;
+      font: inherit;
+      outline: none;
+      transition: border .3s, box-shadow .3s
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #d4af37;
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, .12)
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .rv {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+  <script>
+    const { useState, useEffect, useRef } = React;
+    const h = htm.bind(React.createElement);
+
+    const P = {
+      arch: "M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z",
+      build: "M3 21h18M6 21V8l6-5 6 5v13M10 21v-5h4v5",
+      sofa: "M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M3 11a2 2 0 014 0v2h10v-2a2 2 0 014 0v6H3zM5 19v2M19 19v2",
+      chart: "M3 3v18h18M7 15l4-4 3 3 5-6",
+      layers: "M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5",
+      shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+      phone: "M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z",
+      mail: "M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zM22 6l-10 7L2 6",
+      pin: "M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0zM12 7a3 3 0 100 6 3 3 0 000-6z",
+      chat: "M21 11.5a8.4 8.4 0 01-12.4 7.4L3 21l2-5.4A8.4 8.4 0 1121 11.5z",
+      menu: "M3 6h18M3 12h18M3 18h18", x: "M6 6l12 12M18 6L6 18",
+      arrow: "M5 12h14M13 6l6 6-6 6", check: "M5 13l4 4L19 7",
+      left: "M15 6l-6 6 6 6", right: "M9 6l6 6-6 6"
+    };
+    const Ic = ({ n, s = 22, c = "" }) => h`<svg class=${c} width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d=${P[n]}/></svg>`;
+
+    function R({ children, d = 0, cls = "" }) {
+      const r = useRef();
+      useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { r.current.classList.add("in"); o.disconnect() } }, { threshold: .15 }); o.observe(r.current); return () => o.disconnect() }, []);
+      return h`<div ref=${r} class=${"rv " + cls} style=${{ transitionDelay: d + "ms" }}>${children}</div>`;
+    }
+    function Count({ to, suf }) {
+      const r = useRef(); const [v, setV] = useState(0);
+      useEffect(() => { const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now(); const f = t => { const p = Math.min((t - t0) / 1800, 1); setV(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(f) }; requestAnimationFrame(f) }, { threshold: .4 }); o.observe(r.current); return () => o.disconnect() }, [to]);
+      return h`<span ref=${r}>${v}${suf}</span>`;
+    }
+    const Head = ({ k, t, a, dark = true }) => h`<${R} cls="text-center max-w-2xl mx-auto mb-14">
+  <p class="text-gold tracking-[.35em] text-xs uppercase mb-4">${k}</p>
+  <h2 class=${"font-serif text-4xl md:text-5xl leading-tight " + (dark ? "text-white" : "text-black")}>${t} <span class="gt italic">${a}</span></h2>
+  <div class="w-16 h-px bg-gold mx-auto mt-6"></div><//>`;
+
+    const NAV = [["about", "Biz haqimizda"], ["services", "Xizmatlar"], ["projects", "Loyihalar"], ["why", "Afzalliklar"], ["reviews", "Fikrlar"], ["contact", "Aloqa"]];
+    const PHONE = "+998 71 200 00 00", MAIL = "info@zarhal.uz";
+
+    function Nav() {
+      const [sc, setSc] = useState(false), [open, setOpen] = useState(false);
+      useEffect(() => { const f = () => setSc(scrollY > 40); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f) }, []);
+      useEffect(() => { document.body.style.overflow = open ? "hidden" : "" }, [open]);
+      return h`<header class=${"fixed top-0 inset-x-0 z-50 transition-all duration-500 " + (sc || open ? "glass !border-x-0 !border-t-0 bg-black/70 py-3" : "py-6")} style=${{ paddingTop: "calc(env(safe-area-inset-top,0px) + " + (sc ? "0.75rem" : "1.5rem") + ")" }}>
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3" onClick=${() => setOpen(false)}><${Logo}/></a>
+      <nav class="hidden lg:flex items-center gap-9">${NAV.map(([i, t]) => h`<a key=${i} href=${"#" + i} class="text-sm text-white/70 hover:text-gold transition relative group">${t}<span class="absolute -bottom-1 left-0 h-px w-0 bg-gold group-hover:w-full transition-all duration-300"></span></a>`)}</nav>
+      <a href="#contact" class="btn btn-gold hidden lg:inline-flex !py-2.5">Bepul maslahat</a>
+      <button class="lg:hidden text-gold" aria-label="Menyu" onClick=${() => setOpen(!open)}><${Ic} n=${open ? "x" : "menu"} s=${28}/></button>
+    </div>
+    <div class=${"lg:hidden overflow-hidden transition-all duration-500 " + (open ? "max-h-[34rem] opacity-100 mt-6" : "max-h-0 opacity-0")}>
+      <div class="px-6 pb-6 flex flex-col gap-5">${NAV.map(([i, t]) => h`<a key=${i} href=${"#" + i} onClick=${() => setOpen(false)} class="font-serif text-2xl text-white/90 hover:text-gold">${t}</a>`)}
+      <a href="#contact" onClick=${() => setOpen(false)} class="btn btn-gold justify-center">Bepul maslahat</a></div>
+    </div></header>`;
+    }
+    const Logo = () => h`<span class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl grid place-items-center font-serif text-xl text-black font-bold" style=${{ background: "linear-gradient(135deg,#b8932a,#f3d98b)" }}>Z</span><span class="font-serif text-xl tracking-[.18em]">ZARHAL <span class="text-gold text-xs tracking-[.3em] block -mt-1 font-sans">GROUP</span></span></span>`;
+
+    function Hero() {
+      return h`<section id="top" class="relative min-h-screen flex items-center overflow-hidden" style=${{ background: "radial-gradient(ellipse at 75% 20%,rgba(212,175,55,.22),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(212,175,55,.1),transparent 50%),#07070a" }}>
+    <div class="absolute inset-0 grid-bg"></div>
+    <div class="absolute -right-40 top-1/4 w-[34rem] h-[34rem] rounded-full border border-gold/20" style=${{ animation: "spin 60s linear infinite" }}><span class="absolute -top-2 left-1/2 w-4 h-4 rounded-full bg-gold"></span></div>
+    <div class="absolute right-10 md:right-32 top-1/3 w-40 h-40 rounded-full blur-3xl bg-gold/30" style=${{ animation: "fl 8s ease-in-out infinite" }}></div>
+    <div class="absolute left-[8%] bottom-[18%] w-24 h-24 rotate-45 border border-gold/40" style=${{ animation: "fl 7s ease-in-out infinite reverse" }}></div>
+    <div class="relative max-w-7xl mx-auto px-6 pt-32 pb-24 grid lg:grid-cols-12 gap-12 items-center w-full">
+      <div class="lg:col-span-8">
+        <${R}><span class="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs tracking-[.25em] uppercase text-gold2"><span class="w-2 h-2 rounded-full bg-gold" style=${{ animation: "pulse2 2s infinite" }}></span>Toshkent • 2009 yildan beri<//><//>
+        <${R} d=${120}><h1 class="font-serif text-5xl sm:text-6xl lg:text-8xl leading-[1.05] mt-8">Mukammallik — <span class="gt italic">bizning standartimiz</span></h1><//>
+        <${R} d=${240}><p class="mt-8 text-lg md:text-xl text-white/65 max-w-2xl leading-relaxed font-light">Zarhal Group — arxitektura, premium qurilish va interyer dizayn sohasida xalqaro darajadagi yechimlar yaratuvchi kompaniya. Orzuingizdagi makonni san’at darajasiga ko‘taramiz.</p><//>
+        <${R} d=${360}><div class="mt-10 flex flex-wrap gap-4"><a href="#services" class="btn btn-gold">Xizmatlarimiz <${Ic} n="arrow" s=${18}/></a><a href="#contact" class="btn btn-line">Bog‘lanish</a></div><//>
+      </div>
+      <div class="lg:col-span-4 hidden lg:block"><${R} d=${400}><div class="glass rounded-3xl p-8 relative" style=${{ animation: "fl 9s ease-in-out infinite" }}>
+        <p class="text-gold text-xs tracking-[.3em] uppercase">Oxirgi loyiha</p><p class="font-serif text-3xl mt-3">Oltin Vodiy Residence</p>
+        <div class="h-40 rounded-2xl mt-5 relative overflow-hidden" style=${{ background: "linear-gradient(160deg,#2a2208,#000)" }}>${[0, 1, 2, 3, 4, 5].map(i => h`<span key=${i} class="absolute bottom-0 bg-gradient-to-t from-gold/70 to-gold/5 border border-gold/30" style=${{ left: (8 + i * 15) + "%", width: "11%", height: (35 + ((i * 37) % 55)) + "%" }}></span>`)}</div>
+        <p class="text-white/60 text-sm mt-5">42 qavatli premium turar-joy majmuasi</p></div><//></div>
+    </div>
+    <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 text-[10px] tracking-[.4em] uppercase flex flex-col items-center gap-3">Pastga<span class="w-px h-10 bg-gradient-to-b from-gold to-transparent"></span></a>
+  </section>`;
+    }
+
+    function Marquee() {
+      const w = ["ARXITEKTURA", "QURILISH", "INTERYER", "KONSALTING", "DIZAYN", "NAZORAT"];
+      return h`<div class="border-y border-gold/20 bg-coal py-5 overflow-hidden"><div class="flex w-max gap-14 font-serif text-2xl text-white/30" style=${{ animation: "mq 30s linear infinite" }}>${[...w, ...w, ...w, ...w].map((t, i) => h`<span key=${i} class="flex items-center gap-14">${t}<span class="text-gold text-sm">◆</span></span>`)}</div></div>`;
+    }
+
+    function About() {
+      return h`<section id="about" class="py-28 bg-ink"><div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <${R}><div class="relative max-w-md mx-auto lg:mx-0">
+      <div class="aspect-[4/5] rounded-[2rem] overflow-hidden relative" style=${{ background: "linear-gradient(150deg,#3a2d0a,#0a0a0a 60%)" }}>
+        <div class="absolute inset-0 opacity-40" style=${{ backgroundImage: "repeating-linear-gradient(90deg,rgba(212,175,55,.35) 0 1px,transparent 1px 38px)" }}></div>
+        <div class="absolute bottom-0 inset-x-8 h-2/3 border border-gold/50 border-b-0 rounded-t-[6rem]"></div>
+        <div class="absolute bottom-0 inset-x-20 h-1/2 border border-gold/40 border-b-0 rounded-t-[4rem]"></div>
+        <p class="absolute top-8 left-8 font-serif text-gold2 text-6xl">Z</p></div>
+      <div class="absolute -bottom-8 -right-4 md:-right-10 glass rounded-2xl p-6 text-center bg-black/60"><p class="font-serif text-5xl gt">15+</p><p class="text-xs tracking-[.2em] uppercase text-white/60 mt-1">yillik tajriba</p></div>
+      <div class="absolute -top-5 -left-5 w-28 h-28 border-t border-l border-gold rounded-tl-3xl"></div>
+    </div><//>
+    <div><${R}><p class="text-gold tracking-[.35em] text-xs uppercase mb-4">Biz haqimizda</p><h2 class="font-serif text-4xl md:text-5xl leading-tight">Ishonch, sifat va <span class="gt italic">nafosat</span> uyg‘unligi</h2><//>
+      <${R} d=${100}><p class="text-white/60 mt-6 leading-relaxed">2009-yilda tashkil etilgan Zarhal Group bugun Oʻzbekistonning yetakchi premium qurilish va dizayn kompaniyalaridan biri. Biz har bir loyihaga individual yondashamiz: g‘oyadan tortib kalitni topshirishgacha barcha bosqichlarni o‘zimiz boshqaramiz.</p><//>
+      <div class="grid sm:grid-cols-2 gap-5 mt-10">${[["Missiya", "Mijozlarimiz uchun yuqori sifatli, ishonchli va zamonaviy yechimlar yaratish."], ["Vizyon", "Markaziy Osiyoning eng obro‘li xalqaro brendlaridan biriga aylanish."]].map(([a, b], i) => h`<${R} key=${a} d=${200 + i * 120}><div class="glass rounded-2xl p-6 h-full hover:border-gold/50 transition"><h3 class="font-serif text-2xl text-gold2">${a}</h3><p class="text-white/55 text-sm mt-3 leading-relaxed">${b}</p></div><//>`)}</div>
+      <${R} d=${450}><ul class="mt-8 space-y-3 text-white/70">${["15 yildan ortiq xalqaro tajriba", "120 nafar malakali mutaxassislar jamoasi", "ISO 9001 sifat menejmenti standarti"].map(t => h`<li key=${t} class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-gold/15 text-gold grid place-items-center"><${Ic} n="check" s=${14}/></span>${t}</li>`)}</ul><//>
+    </div></div></section>`;
+    }
+
+    const SV = [["arch", "Arxitektura loyihalash", "Noyob konsepsiya va 3D vizualizatsiyadan to ishchi chizmalargacha to‘liq loyiha."], ["build", "Premium qurilish", "Turar-joy va tijorat binolarini kafolatlangan sifat va belgilangan muddatda quramiz."], ["sofa", "Interyer dizayn", "Har bir detali o‘ylangan, didli va funksional ichki makonlar yaratamiz."], ["chart", "Biznes konsalting", "Investitsiya loyihalari uchun texnik-iqtisodiy tahlil va strategik maslahat."], ["layers", "Loyiha boshqaruvi", "Byudjet, muddat va resurslarni shaffof nazorat qilamiz."], ["shield", "Texnik nazorat", "Mustaqil ekspertiza va sifat nazorati bilan har bir bosqichda xavfsizlik."]];
+    function Services() {
+      return h`<section id="services" class="py-28 bg-ivory"><div class="max-w-7xl mx-auto px-6"><${Head} k="Xizmatlarimiz" t="Sizning g‘oyangiz —" a="bizning mahoratimiz" dark=${false}/>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">${SV.map(([i, t, d], k) => h`<${R} key=${t} d=${k % 3 * 120}><div class="card-s bg-white rounded-3xl p-9 border border-black/5 h-full group">
+      <div class="ico w-16 h-16 rounded-2xl bg-black text-gold grid place-items-center"><${Ic} n=${i} s=${28}/></div>
+      <h3 class="font-serif text-2xl text-black mt-7">${t}</h3><p class="text-black/60 mt-3 leading-relaxed text-sm">${d}</p>
+      <a href="#contact" class="inline-flex items-center gap-2 mt-7 text-sm font-medium text-black group-hover:text-[#a8841c] transition">Batafsil <span class="group-hover:translate-x-2 transition-transform"><${Ic} n="arrow" s=${18}/></span></a></div><//>`)}</div></div></section>`;
+    }
+
+    const PJ = [["Oltin Vodiy Residence", "Turar-joy", "42 qavatli premium turar-joy majmuasi, Yunusobod.", "#3a2d0a", "#0b0b0b"], ["Zarhal Business Plaza", "Tijorat", "A+ klassli biznes markaz, 28 000 m².", "#1c1c22", "#6b5416"], ["Villa Samarqand", "Turar-joy", "Sharqona va zamonaviy uslubdagi yakka villa.", "#5a430c", "#0b0b0b"], ["Grand Lobby Hotel", "Interyer", "5 yulduzli mehmonxona lobbisi va restorani.", "#0b0b0b", "#7a5f17"], ["Atelier Loft", "Interyer", "Ijodiy studiya uchun minimalist loft-interyer.", "#2b2b33", "#0b0b0b"], ["Silk Road Mall", "Tijorat", "Zamonaviy savdo va ko‘ngilochar majmua.", "#6b5416", "#101014"]];
+    function Projects() {
+      const [f, setF] = useState("Barchasi"); const cats = ["Barchasi", "Turar-joy", "Tijorat", "Interyer"];
+      const list = PJ.filter(p => f === "Barchasi" || p[1] === f);
+      return h`<section id="projects" class="py-28 bg-coal"><div class="max-w-7xl mx-auto px-6"><${Head} k="Portfolio" t="Bizning" a="loyihalarimiz"/>
+    <div class="flex flex-wrap justify-center gap-3 mb-12">${cats.map(c => h`<button key=${c} onClick=${() => setF(c)} class=${"px-6 py-2.5 rounded-full text-sm transition-all " + (f === c ? "bg-gold text-black" : "glass text-white/70 hover:text-gold")}>${c}</button>`)}</div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">${list.map((p, i) => h`<div key=${p[0]} class="pj-w relative rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer group" style=${{ animation: "none" }}>
+      <div class="pj absolute inset-0" style=${{ background: "linear-gradient(155deg," + p[3] + "," + p[4] + ")" }}><div class="absolute inset-0 opacity-30" style=${{ backgroundImage: "repeating-linear-gradient(135deg,rgba(243,217,139,.5) 0 1px,transparent 1px 22px)" }}></div><span class="absolute top-6 right-7 font-serif text-7xl text-white/10">0${PJ.indexOf(p) + 1}</span></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+      <div class="absolute bottom-0 p-8"><span class="text-gold text-xs tracking-[.25em] uppercase">${p[1]}</span><h3 class="font-serif text-2xl mt-2">${p[0]}</h3>
+        <div class="pj-o"><p class="text-white/65 text-sm mt-2">${p[2]}</p><span class="inline-flex items-center gap-2 text-gold2 text-sm mt-4">Loyihani ko‘rish <${Ic} n="arrow" s=${16}/></span></div></div></div>`)}</div></div></section>`;
+    }
+
+    function Why() {
+      const st = [[15, "+", "Yillik tajriba"], [250, "+", "Yakunlangan loyiha"], [180, "+", "Mamnun mijoz"], [98, "%", "Tavsiya qiluvchilar"]];
+      const ad = [["shield", "Kafolat va ishonch", "Barcha ishlarga 10 yilgacha rasmiy kafolat beramiz."], ["layers", "Shaffof jarayon", "Har bosqich hisobot bilan, yashirin to‘lovlarsiz."], ["chart", "Muddatga rioya", "Loyihalarning 96 foizi belgilangan muddatda topshirilgan."]];
+      return h`<section id="why" class="py-28 relative overflow-hidden" style=${{ background: "radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.16),transparent 60%),#07070a" }}><div class="max-w-7xl mx-auto px-6"><${Head} k="Afzalliklarimiz" t="Nima uchun" a="Zarhal Group?"/>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-16">${st.map(([n, s, l], i) => h`<${R} key=${l} d=${i * 100}><div class="glass rounded-3xl p-8 text-center"><p class="font-serif text-5xl md:text-6xl gt"><${Count} to=${n} suf=${s}/></p><p class="text-white/55 text-sm mt-3 tracking-wide">${l}</p></div><//>`)}</div>
+    <div class="grid md:grid-cols-3 gap-6">${ad.map(([i, t, d], k) => h`<${R} key=${t} d=${k * 120}><div class="p-8 rounded-3xl border border-gold/20 hover:border-gold/60 transition bg-gradient-to-b from-white/[.04] to-transparent h-full"><span class="text-gold"><${Ic} n=${i} s=${34}/></span><h3 class="font-serif text-2xl mt-5">${t}</h3><p class="text-white/55 mt-3 text-sm leading-relaxed">${d}</p></div><//>`)}</div>
+    <${R}><div class="mt-14 flex flex-wrap justify-center gap-x-12 gap-y-4 text-white/35 font-serif tracking-[.25em] text-sm"><span>ISO 9001</span><span>◆</span><span>ISO 14001</span><span>◆</span><span>OʻZBEKISTON QURILISH PALATASI</span><span>◆</span><span>LEED PARTNER</span></div><//>
+  </div></section>`;
+    }
+
+    const RV = [["Aziz Karimov", "Direktor, Silk Group", "Zarhal jamoasi loyihamizni muddatidan oldin, kutilganidan ham yuqori sifatda topshirdi. Haqiqiy professionallar."], ["Madina Rahimova", "Villa egasi", "Interyer dizayni orzuimdan ham go‘zal chiqdi. Har bir detalga e’tibor — buni boshqa joyda ko‘rmaganman."], ["Jasur Toshmatov", "Rivojlantiruvchi, Eurasia Dev", "Shaffof hisobotlar va qat’iy nazorat. Uchta yirik loyihani ishonib topshirdik va hali hech qachon afsuslanmadik."]];
+    function Reviews() {
+      const [i, setI] = useState(0); const n = RV.length;
+      useEffect(() => { const t = setInterval(() => setI(x => (x + 1) % n), 6000); return () => clearInterval(t) }, [i, n]);
+      return h`<section id="reviews" class="py-28 bg-coal"><div class="max-w-4xl mx-auto px-6"><${Head} k="Mijozlar fikri" t="Ular bizga" a="ishonishdi"/>
+    <${R}><div class="overflow-hidden rounded-[2rem]"><div class="flex transition-transform duration-700 ease-out" style=${{ transform: "translateX(-" + i * 100 + "%)" }}>${RV.map(([a, r, t]) => h`<div key=${a} class="w-full shrink-0 p-1"><div class="glass rounded-[2rem] p-8 md:p-14 relative">
+      <span class="absolute top-4 right-8 font-serif text-9xl text-gold/20 leading-none">”</span>
+      <div class="flex gap-1 text-gold mb-6">${[0, 1, 2, 3, 4].map(s => h`<span key=${s}>★</span>`)}</div>
+      <p class="font-serif text-xl md:text-2xl leading-relaxed text-white/90 relative">${t}</p>
+      <div class="flex items-center gap-4 mt-8"><span class="w-12 h-12 rounded-full grid place-items-center text-black font-semibold" style=${{ background: "linear-gradient(135deg,#b8932a,#f3d98b)" }}>${a[0]}</span><div><p class="font-medium">${a}</p><p class="text-white/50 text-sm">${r}</p></div></div></div></div>`)}</div></div>
+    <div class="flex items-center justify-center gap-5 mt-8">
+      <button aria-label="Oldingi" onClick=${() => setI((i + n - 1) % n)} class="w-11 h-11 rounded-full glass grid place-items-center hover:text-gold hover:border-gold transition"><${Ic} n="left" s=${18}/></button>
+      <div class="flex gap-2">${RV.map((_, k) => h`<button key=${k} aria-label=${"Slayd " + (k + 1)} onClick=${() => setI(k)} class=${"h-2 rounded-full transition-all " + (k === i ? "w-8 bg-gold" : "w-2 bg-white/25")}></button>`)}</div>
+      <button aria-label="Keyingi" onClick=${() => setI((i + 1) % n)} class="w-11 h-11 rounded-full glass grid place-items-center hover:text-gold hover:border-gold transition"><${Ic} n="right" s=${18}/></button></div><//>
+  </div></section>`;
+    }
+
+    function Contact() {
+      const [v, setV] = useState({ name: "", phone: "", email: "", msg: "" }), [e, setE] = useState({}), [ok, setOk] = useState(false);
+      const up = k => ev => { setV({ ...v, [k]: ev.target.value }); if (e[k]) setE({ ...e, [k]: "" }) };
+      const submit = ev => {
+        ev.preventDefault(); const x = {};
+        if (v.name.trim().length < 2) x.name = "Ismingizni kiriting";
+        if (!/^\+?[0-9\s\-()]{9,16}$/.test(v.phone.trim())) x.phone = "Telefon raqamini to‘g‘ri kiriting";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) x.email = "Email manzilini to‘g‘ri kiriting";
+        if (v.msg.trim().length < 10) x.msg = "Xabar kamida 10 ta belgidan iborat bo‘lsin";
+        setE(x); if (!Object.keys(x).length) { setOk(true); setV({ name: "", phone: "", email: "", msg: "" }); setTimeout(() => setOk(false), 7000) }
+      };
+      const Er = ({ k }) => e[k] ? h`<p class="text-red-400 text-xs mt-1.5 ml-1">${e[k]}</p>` : null;
+      const info = [["phone", "Telefon", PHONE, "tel:+998712000000"], ["mail", "Email", MAIL, "mailto:" + MAIL], ["pin", "Manzil", "Toshkent, Amir Temur ko‘chasi 108", "https://www.google.com/maps/search/?api=1&query=Amir+Temur+108+Tashkent"]];
+      return h`<section id="contact" class="py-28 bg-ink"><div class="max-w-7xl mx-auto px-6"><${Head} k="Aloqa" t="Loyihangizni" a="birga boshlaymiz"/>
+    <div class="grid lg:grid-cols-5 gap-8">
+      <${R} cls="lg:col-span-3"><form onSubmit=${submit} noValidate class="glass rounded-[2rem] p-8 md:p-10 space-y-5">
+        ${ok && h`<div class="rounded-2xl bg-gold/15 border border-gold/40 text-gold2 p-4 text-sm flex items-center gap-3"><${Ic} n="check" s=${18}/>Rahmat! Xabaringiz yuborildi. Tez orada siz bilan bog‘lanamiz.</div>`}
+        <div class="grid md:grid-cols-2 gap-5"><div><input placeholder="Ismingiz" value=${v.name} onInput=${up("name")} aria-label="Ism"/><${Er} k="name"/></div><div><input placeholder="Telefon (+998...)" value=${v.phone} onInput=${up("phone")} aria-label="Telefon"/><${Er} k="phone"/></div></div>
+        <div><input placeholder="Email manzilingiz" value=${v.email} onInput=${up("email")} aria-label="Email"/><${Er} k="email"/></div>
+        <div><textarea rows="5" placeholder="Loyihangiz haqida yozing..." value=${v.msg} onInput=${up("msg")} aria-label="Xabar"></textarea><${Er} k="msg"/></div>
+        <button type="submit" class="btn btn-gold w-full justify-center">Xabarni yuborish <${Ic} n="arrow" s=${18}/></button></form><//>
+      <${R} d=${150} cls="lg:col-span-2"><div class="space-y-5">
+        ${info.map(([i, t, x, l]) => h`<a key=${t} href=${l} target=${l.startsWith("http") ? "_blank" : null} rel="noopener" class="glass rounded-2xl p-5 flex items-center gap-4 hover:border-gold/60 transition group"><span class="w-12 h-12 rounded-xl bg-gold/10 text-gold grid place-items-center group-hover:bg-gold group-hover:text-black transition"><${Ic} n=${i}/></span><span><span class="block text-xs text-white/45 tracking-widest uppercase">${t}</span><span class="text-white/90">${x}</span></span></a>`)}
+        <a href="https://wa.me/998712000000?text=Assalomu%20alaykum!" target="_blank" rel="noopener" class="btn w-full justify-center text-white" style=${{ background: "#1faa59" }}><${Ic} n="chat" s=${20}/>WhatsApp orqali yozing</a>
+        <div class="relative h-52 rounded-2xl overflow-hidden border border-white/10" style=${{ background: "#0d0d12" }}>
+          <div class="absolute inset-0 grid-bg opacity-80"></div><div class="absolute w-[140%] h-px bg-gold/30 top-1/3 -left-10 rotate-[-12deg]"></div><div class="absolute w-[140%] h-px bg-gold/20 top-2/3 -left-10 rotate-[8deg]"></div>
+          <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gold" style=${{ animation: "pulse2 2s infinite" }}></span>
+          <a href="https://www.google.com/maps/search/?api=1&query=Amir+Temur+108+Tashkent" target="_blank" rel="noopener" class="absolute bottom-4 left-4 right-4 glass rounded-xl px-4 py-3 text-sm flex justify-between items-center bg-black/60 hover:text-gold transition">Google Maps’da ochish <${Ic} n="arrow" s=${16}/></a></div>
+      </div><//>
+    </div></div></section>`;
+    }
+
+    function Footer() {
+      const so = [["IG", "https://instagram.com"], ["TG", "https://t.me"], ["FB", "https://facebook.com"], ["IN", "https://linkedin.com"]];
+      return h`<footer class="bg-black border-t border-gold/20 pt-20 pb-8"><div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-12">
+      <div class="md:col-span-5"><${Logo}/><p class="text-white/50 mt-6 max-w-sm leading-relaxed text-sm">Premium arxitektura, qurilish va interyer yechimlari. Mukammallik — bizning standartimiz.</p>
+        <div class="flex gap-3 mt-7">${so.map(([t, l]) => h`<a key=${t} href=${l} target="_blank" rel="noopener" aria-label=${t} class="w-11 h-11 rounded-full border border-white/15 grid place-items-center text-xs tracking-wider text-white/70 hover:bg-gold hover:text-black hover:border-gold transition">${t}</a>`)}</div></div>
+      <div class="md:col-span-3"><h4 class="font-serif text-xl text-gold2 mb-5">Sahifalar</h4><ul class="space-y-3 text-sm text-white/55">${NAV.map(([i, t]) => h`<li key=${i}><a href=${"#" + i} class="hover:text-gold transition">${t}</a></li>`)}</ul></div>
+      <div class="md:col-span-4"><h4 class="font-serif text-xl text-gold2 mb-5">Aloqa</h4><ul class="space-y-3 text-sm text-white/55"><li>${PHONE}</li><li>${MAIL}</li><li>Toshkent, Amir Temur ko‘chasi 108</li><li>Du–Sh: 09:00 – 18:00</li></ul></div>
+    </div>
+    <div class="mt-16 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-xs text-white/35"><p>© 2026 Zarhal Group. Barcha huquqlar himoyalangan.</p><a href="#top" class="hover:text-gold transition">Yuqoriga ↑</a></div>
+  </div></footer>`;
+    }
+
+    function App() {
+      return h`<${React.Fragment}><${Nav}/><main><${Hero}/><${Marquee}/><${About}/><${Services}/><${Projects}/><${Why}/><${Reviews}/><${Contact}/></main><${Footer}/><//>`;
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(h`<${App}/>`);
+  </script>
+</body>
+
+</html>
